@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>臺北市公園運動地圖</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>臺北市公園運動地圖</h1>
+      <div class="actions">
+        <form id="searchForm" class="search" autocomplete="off">
+          <input id="parkSearch" placeholder="搜尋公園名稱…" />
+          <button type="submit">搜尋</button>
+          <div id="searchSuggestions" class="suggestions"></div>
+        </form>
+        <button id="locateBtn">定位附近公園</button>
+        <button id="filterBtn" class="filter-btn" aria-label="器材篩選">器材篩選</button>
+        <button id="menuBtn" class="hamburger" aria-label="開啟選單">☰</button>
+      </div>
+      <div id="equipmentFilterPopup" class="filter-popup">
+        <div class="filter-popup-header">
+          <h3>器材篩選</h3>
+          <button id="closeFilterPopup" aria-label="關閉">✕</button>
+        </div>
+        <div id="equipmentFilters" class="chiplist"></div>
+        <p class="hint">預設「全部」，可多選，顯示含任一所選器材之點位。</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div id="map"></div>
+      <aside id="drawer" aria-hidden="true">
+        <div class="drawer-header">
+          <h2>功能選單</h2>
+          <button id="closeDrawer" aria-label="關閉">✕</button>
+        </div>
+        <div class="drawer-section">
+          <h3>圖層顯示</h3>
+          <label><span>遊戲場</span><input type="checkbox" id="drawerTogglePlayground" checked /></label>
+          <label><span>健身器材</span><input type="checkbox" id="drawerToggleFitness" checked /></label>
+          <label><span>廁所</span><input type="checkbox" id="drawerToggleToilet" checked /></label>
+        </div>
+
+        <div class="drawer-section">
+          <h3>AI 器材教練</h3>
+          <div id="coach"></div>
+        </div>
+        <div class="drawer-section">
+          <h3>便利設施定位</h3>
+          <div id="amenities"></div>
+        </div>
+        <div class="drawer-section">
+          <h3>設施故障回報</h3>
+          <form id="reportForm">
+            <label>公園名稱
+              <input name="park" id="reportPark" placeholder="自動帶入或自行輸入" />
+            </label>
+            <label>器材 / 設施
+              <input name="facility" id="reportFacility" placeholder="例如：單槓、扭腰器" />
+            </label>
+            <label>問題描述
+              <textarea name="desc" id="reportDesc" rows="3" placeholder="請簡述故障情形"></textarea>
+            </label>
+            <button type="submit">送出回報</button>
+          </form>
+        </div>
+      </aside>
+      <div id="drawerMask" aria-hidden="true"></div>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/proj4@2.9.2/dist/proj4.js"></script>
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+
